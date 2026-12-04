@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="REIMEN — professional screenplay writing studio">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>REIMEN — Screenplay Studio</title>
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="homeBtn" aria-label="Projects">REIMEN<span>.</span></button>
+    <div class="top-actions">
+      <span id="saveStatus" class="save-status">Saved</span>
+      <button class="icon-btn" id="exportBtn" title="Export A4 PDF">PDF</button>
+      <button class="icon-btn" id="installBtn" hidden>Install</button>
+    </div>
+  </header>
+
+  <main id="projectsView" class="view">
+    <section class="welcome">
+      <p class="eyebrow">SCREENPLAY & PRODUCTION STUDIO</p>
+      <h1>Your stories.<br><span>Precisely framed.</span></h1>
+      <p class="muted">Write in professional screenplay format, organize scenes, and export clean A4 PDFs.</p>
+      <button class="primary-btn" id="newProjectBtn">＋ New screenplay</button>
+    </section>
+    <section class="project-section">
+      <div class="section-heading"><h2>Your projects</h2><span id="projectCount">0 PROJECTS</span></div>
+      <div id="projectList" class="project-list"></div>
+      <p id="emptyState" class="empty-state">Your next film begins here.</p>
+    </section>
+  </main>
+
+  <main id="editorView" class="view" hidden>
+    <div class="editor-heading">
+      <button class="back-btn" id="backBtn">← Projects</button>
+      <input id="projectTitle" class="title-input" value="Untitled Screenplay" aria-label="Screenplay title">
+      <button class="text-btn" id="renameDoneBtn">Done</button>
+    </div>
+
+    <nav class="workspace-tabs" aria-label="Workspace">
+      <button class="tab active" data-tab="script">Script</button>
+      <button class="tab" data-tab="scenes">Scenes</button>
+      <button class="tab" data-tab="characters">Characters</button>
+      <button class="tab" data-tab="notes">Notes</button>
+    </nav>
+
+    <section id="scriptPanel" class="panel">
+      <div class="format-toolbar">
+        <label for="elementSelect">ELEMENT</label>
+        <select id="elementSelect">
+          <option value="scene">Scene Heading</option>
+          <option value="action">Action</option>
+          <option value="character">Character</option>
+          <option value="dialogue">Dialogue</option>
+          <option value="parenthetical">Parenthetical</option>
+          <option value="transition">Transition</option>
+          <option value="shot">Shot</option>
+        </select>
+        <button id="addSceneBtn" class="small-btn">＋ Scene</button>
+      </div>
+      <div class="editor-help">Choose an element to position the cursor automatically. Enter continues with the next logical element.</div>
+      <div class="page-stage">
+        <div class="a4-page" id="a4Page">
+          <div class="page-number" id="pageNumber">1.</div>
+          <div id="scriptEditor" class="script-editor" contenteditable="true" spellcheck="false" aria-label="Screenplay editor"></div>
+        </div>
+      </div>
+      <div class="editor-footer">
+        <span id="wordCount">0 words</span>
+        <span>A4 · COURIER 12</span>
+        <span id="sceneCount">0 scenes</span>
+      </div>
+    </section>
+
+    <section id="scenesPanel" class="panel secondary-panel" hidden>
+      <div class="section-heading"><h2>Scenes</h2><button class="small-btn" id="sceneAddFromList">＋ Add</button></div>
+      <div id="sceneList" class="simple-list"></div>
+    </section>
+    <section id="charactersPanel" class="panel secondary-panel" hidden>
+      <div class="section-heading"><h2>Characters</h2><button class="small-btn" id="addCharacterBtn">＋ Add</button></div>
+      <div id="characterList" class="simple-list"></div>
+    </section>
+    <section id="notesPanel" class="panel secondary-panel" hidden>
+      <div class="section-heading"><h2>Project notes</h2></div>
+      <textarea id="projectNotes" class="notes-area" placeholder="Write story ideas, research, reminders..."></textarea>
+    </section>
+  </main>
+
+  <dialog id="nameDialog">
+    <form method="dialog" class="dialog-card">
+      <p class="eyebrow">NEW PROJECT</p><h2>Name your screenplay</h2>
+      <input id="newProjectName" maxlength="80" placeholder="e.g. AFTERIMAGE" required>
+      <div class="dialog-actions"><button class="text-btn" value="cancel">Cancel</button><button class="primary-btn" id="createProjectConfirm" value="default">Create</button></div>
+    </form>
+  </dialog>
+  <dialog id="characterDialog">
+    <form method="dialog" class="dialog-card">
+      <p class="eyebrow">CHARACTER</p><h2>Add a character</h2>
+      <input id="characterName" maxlength="60" placeholder="Character name" required>
+      <textarea id="characterDescription" placeholder="Description (optional)"></textarea>
+      <div class="dialog-actions"><button class="text-btn" value="cancel">Cancel</button><button class="primary-btn" id="saveCharacterBtn" value="default">Save</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
